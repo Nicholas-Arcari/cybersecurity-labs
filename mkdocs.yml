@@ -39,6 +39,8 @@ theme:
     - navigation.sections
     - navigation.top
     - navigation.indexes
+    # render only the visible part of the sidebar: ~82% less HTML per page
+    - navigation.prune
     - navigation.footer
     - search.suggest
     - search.highlight
