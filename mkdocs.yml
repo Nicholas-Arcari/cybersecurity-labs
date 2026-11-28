@@ -63,7 +63,6 @@ plugins:
         - "site/**"
         - "node_modules/**"
         - "tests/**"
-        - "scripts/**"
         - ".gitignore"
         - ".pre-commit-config.yaml"
         - "requirements-docs.txt"
@@ -89,8 +88,13 @@ markdown_extensions:
   - tables
   - attr_list
   - md_in_html
+  # GitHub-style heading IDs, so anchors written for GitHub also work on the
+  # site (e.g. " + " in a heading gives "--", which the default slugify collapses)
   - toc:
       permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
   - def_list
   - pymdownx.tasklist:
       custom_checkbox: true
