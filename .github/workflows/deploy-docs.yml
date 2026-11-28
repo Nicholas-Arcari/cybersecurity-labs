@@ -3,16 +3,19 @@ name: Deploy Documentation
 on:
   push:
     branches: [main]
+  # PRs (e.g. Dependabot bumps) run the build only, never the deploy
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# One group per ref, so a PR build never queues behind or cancels the main
+# deployment. Superseded PR builds are cancelled; a running deploy is not.
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -52,8 +55,12 @@ jobs:
           path: ${{ runner.temp }}/site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
