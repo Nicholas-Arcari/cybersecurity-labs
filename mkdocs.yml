@@ -13,6 +13,11 @@ repo_name: Nicholas-Arcari/cybersecurity-labs
 docs_dir: .
 site_dir: site
 
+# EN pages (*.en.md) are published but kept out of the sidebar, so the nav is
+# not doubled: every page reaches its twin via the IT/EN toggle on line 1.
+not_in_nav: |
+  *.en.md
+
 theme:
   name: material
   language: it
@@ -54,7 +59,6 @@ plugins:
         color: "#e0e0e0"
   - exclude:
       glob:
-        - "*.en.md"
         - ".github/**"
         - "site/**"
         - "node_modules/**"

@@ -13,19 +13,19 @@ Cross-Site Scripting (XSS) is a vulnerability that allows an attacker to inject 
 
 This repository contains practical examples of the two main XSS types:
 
-## 1 [Reflected XSS](./reflected/)
+## 1 [Reflected XSS](./reflected/README.en.md)
 
 The script is injected in the request (e.g., URL parameter) and immediately reflected by the server. It requires the victim to click on a malicious link.
 
 - Impact: Phishing, Session Hijacking (Requires user interaction).
 
-## 2 [Stored XSS](./stored/)
+## 2 [Stored XSS](./stored/README.en.md)
 
 The script is permanently saved on the target server (e.g., in a database). The victim executes the script simply by viewing the infected page.
 
 - Impact: Critical (No user interaction required, affects multiple users/administrators).
 
-## 3 [XSS hunter payloads](./xss-hunter-payloads/) (blind XSS)
+## 3 [XSS hunter payloads](./xss-hunter-payloads/README.en.md) (blind XSS)
 
 Resources for "Blind XSS" attacks. In this scenario, the attacker injects the payload blindly (e.g., in a "Contact Us" form or in server Logs) and does not see the immediate result.
 
