@@ -13,10 +13,13 @@ description = "Ultimate phishing tool in python with dual tunneling, 77 template
 authors = ["KasRoudra <kasroudrakrd@gmail.com>"]
 
 [tool.poetry.dependencies]
-python = "^3.9"
-requests = "^2.3.0"
+python = "^3.12"
+requests = "^2.33.0"
 rich = "^13.0.0"
 beautifulsoup4 = "^4.12"
+# Indirect dependencies, listed only to require the releases with the security fixes.
+urllib3 = ">=2.8.0"
+soupsieve = ">=4.0.0"
 
 [tool.poetry.scripts]
 pyphisher = "pyphisher:main"

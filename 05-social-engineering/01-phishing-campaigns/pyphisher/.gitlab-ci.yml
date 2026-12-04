@@ -2,7 +2,7 @@ stages:
   - build
   - deploy
 
-image: python:3.10-slim  # Adjust Python version as needed
+image: python:3.12-slim  # Adjust Python version as needed
 
 variables:
   PYPI_USERNAME: __token__

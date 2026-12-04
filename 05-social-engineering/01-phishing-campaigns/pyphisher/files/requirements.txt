@@ -1,3 +1,6 @@
-requests
+requests>=2.33.0
 rich
 beautifulsoup4
+# Indirect dependencies, listed only to require the releases with the security fixes.
+urllib3>=2.8.0
+soupsieve>=4.0.0
